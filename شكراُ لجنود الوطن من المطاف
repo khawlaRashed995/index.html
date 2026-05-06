@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>جندي المستقبل 2075</title>
+
+<style>
+body {
+    font-family: Tahoma;
+    background: linear-gradient(135deg, #000, #006c35, #fff);
+    color: white;
+    text-align: center;
+    margin: 0;
+}
+
+.container {
+    margin: 30px auto;
+    width: 85%;
+    background: rgba(0,0,0,0.8);
+    padding: 25px;
+    border-radius: 20px;
+}
+
+h1 { color: #ff0000; }
+h2 { color: #00ff88; }
+
+textarea {
+    width: 90%;
+    height: 120px;
+    border-radius: 10px;
+    padding: 10px;
+    font-size: 16px;
+}
+
+input {
+    width: 60%;
+    padding: 8px;
+    border-radius: 8px;
+    margin-top: 10px;
+}
+
+button {
+    margin-top: 15px;
+    padding: 12px 25px;
+    background: #006c35;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.response {
+    margin-top: 20px;
+    padding: 15px;
+    background: #111;
+    border-radius: 15px;
+    display: none;
+}
+
+.badge {
+    margin-top: 10px;
+    font-size: 20px;
+    color: gold;
+}
+
+.messages {
+    margin-top: 30px;
+    text-align: right;
+}
+
+.msgBox {
+    background: #1b5e20;
+    margin: 10px;
+    padding: 10px;
+    border-radius: 10px;
+}
+img {
+    width: 120px;
+    margin-top: 10px;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🇦🇪 جندي المستقبل 2075 🇦🇪</h1>
+    <h2>رسائل شكر للقوات المسلحة</h2>
+
+    <img src="https://cdn-icons-png.flaticon.com/512/1995/1995574.png">
+
+    <br>
+    <input id="name" placeholder="اسم الطالبة"><br>
+    <textarea id="msg" placeholder="اكتبي رسالتك هنا..."></textarea><br>
+
+    <button onclick="generateResponse()">استلم رد الجندي</button>
+
+    <div class="response" id="responseBox">
+        <p id="responseText"></p>
+        <div class="badge">🏅 سفيرة الوطن 🇦🇪</div>
+        <button onclick="downloadCertificate()">تحميل الشهادة</button>
+    </div>
+
+    <div class="messages" id="allMessages"></div>
+</div>
+
+<audio id="sound" src="https://www.soundjay.com/buttons/sounds/button-09.mp3"></audio>
+
+<script>
+function generateResponse() {
+    let responses = [
+        "نحن نحمي الوطن اليوم، وأنتم تحمونه غدًا 🇦🇪",
+        "رسالتك وصلت لنا عبر الزمن… فخورون بك 💚",
+        "جيلكم هو امتداد قوتنا… شكراً لك 🌟",
+        "الوطن بكم يكبر… وبنا يحمي 💪",
+        "نعدك أن يبقى الوطن شامخاً 🇦🇪"
+    ];
+
+    let random = responses[Math.floor(Math.random() * responses.length)];
+    let name = document.getElementById("name").value;
+    let msg = document.getElementById("msg").value;
+
+    document.getElementById("responseText").innerText = random;
+    document.getElementById("responseBox").style.display = "block";
+
+    document.getElementById("sound").play();
+
+    let box = document.createElement("div");
+    box.className = "msgBox";
+    box.innerText = name + ": " + msg;
+
+    document.getElementById("allMessages").appendChild(box);
+}
+
+function downloadCertificate() {
+    let name = document.getElementById("name").value;
+    let text = "شهادة تقدير\n\nتُمنح للطالبة: " + name + "\n\nوذلك لمشاركتها الوطنية المميزة\n🇦🇪 سفيرة الوطن 🇦🇪";
+
+    let blob = new Blob([text], { type: "text/plain" });
+    let link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = "certificate.txt";
+    link.click();
+}
+</script>
+
+</body>
+</html>
